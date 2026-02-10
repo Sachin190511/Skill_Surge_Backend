@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: syllabus-ai-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.prod
+    plan: starter
+    region: oregon
+    envVars:
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: DEBUG
+        value: "false"
+      - key: TRANSFORMERS_CACHE
+        value: /app/models
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
